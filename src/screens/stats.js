@@ -8,6 +8,7 @@ import { computePRs, metricKey } from '../core/prs.js';
 import { pack, settings, unit } from '../core/profile.js';
 import { session } from '../core/plan.js';
 import { fmtVal } from './metrics.js';
+import { findMetric } from '../packs/index.js';
 import * as repo from '../data/repo.js';
 
 function heatmap() {
@@ -54,7 +55,7 @@ function history() {
   const row = l => {
     let title, val = '', tint = 'rgb(var(--accent))';
     if (l.kind === 'lift') { title = esc(l.exercise); val = l.sets.map(s => `${s.w || 'BW'}×${s.r}`).join(' · '); }
-    else if (l.kind === 'metric') { const m = pk.metrics.find(x => x.id === l.metricId); title = esc(m?.name || l.metricId) + (l.variant ? ` <span class="text-xs text-zinc-500">· ${esc(l.variant)}</span>` : ''); val = `${m ? fmtVal(m, l.value) : l.value} ${esc(m?.unit || '')}`; tint = '#38bdf8'; }
+    else if (l.kind === 'metric') { const m = findMetric(l.metricId, pk); title = esc(m?.name || l.metricId) + (l.variant ? ` <span class="text-xs text-zinc-500">· ${esc(l.variant)}</span>` : ''); val = `${m ? fmtVal(m, l.value) : l.value} ${esc(m?.unit || '')}`; tint = '#38bdf8'; }
     else if (l.kind === 'readiness') { const r = readiness(l); title = 'Readiness check-in'; val = `${r} · ${readinessTone(r).label}`; tint = readinessTone(r).color; }
     else { const s = session(l.sessionId); title = esc(s?.title || 'Session'); val = l.done || l.items.every(Boolean) ? 'Complete' : `${l.items.filter(Boolean).length}/${l.items.length}`; tint = '#34d399'; }
     return `<div class="flex items-center gap-3 rounded-xl bg-black/20 px-3 py-2.5 text-sm">

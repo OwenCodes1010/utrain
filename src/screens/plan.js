@@ -99,7 +99,7 @@ export function renderSession() {
   }).join('');
   const primary = s.type === 'lift'
     ? `<button data-action="workout-start" data-v="${sid}" class="${BTN}">${icon('play', 'h-4 w-4')} Start workout</button>`
-    : `<button data-action="guide-start" data-v="${sid}" class="${BTN}" style="background:${t.color};box-shadow:none">${icon('play', 'h-4 w-4')} Guided mode</button>`;
+    : `<button data-action="guide-start" data-v="${sid}" class="${BTN}" style="background:${t.color};box-shadow:none;color:#09090b">${icon('play', 'h-4 w-4')} Guided mode</button>`;
   return `
   <section class="${CARD} p-4">
     <div class="flex items-center gap-3">${typeIcon(t, 'h-12 w-12', 'h-6 w-6')}

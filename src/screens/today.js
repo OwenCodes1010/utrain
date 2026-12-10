@@ -7,6 +7,7 @@ import { todaySids, sidsFor, session, typeOf, isTrainingSession } from '../core/
 import { sessProgress, streak, weekAdherence, weekCount, readinessLog, readiness, readinessTone, saveReadiness, goLight } from '../core/tracking.js';
 import { profile, settings, pack } from '../core/profile.js';
 import { INTENSITY } from '../core/types.js';
+import { findMetric } from '../packs/index.js';
 import { computePRs } from '../core/prs.js';
 import * as repo from '../data/repo.js';
 
@@ -71,7 +72,7 @@ export function renderToday() {
   </div>
   ${tmr.length ? `<section class="${CARD} p-4">${sectionHead('Tomorrow')}<div class="space-y-2">${tmr.map(id => sessionCard(id, { showProgress: false })).join('')}</div></section>` : ''}
   ${recent.length ? `<section class="${CARD} p-4">${sectionHead('Recent PRs', `<button data-action="nav" data-v="stats" class="text-xs font-semibold text-accent">All stats</button>`)}<div class="space-y-1.5">${recent.map(l => {
-    const m = pk.metrics.find(x => x.id === l.metricId);
+    const m = findMetric(l.metricId, pk);
     const label = l.kind === 'lift' ? esc(l.exercise) : esc(m?.name || l.metricId) + (l.variant ? ` · ${esc(l.variant)}` : '');
     const val = l.kind === 'lift' ? `${Math.max(...l.sets.map(s => +s.w || 0))} × ${l.sets[0]?.r}` : `${l.value} ${esc(m?.unit || '')}`;
     return `<div class="flex items-center gap-2 rounded-xl bg-black/20 px-3 py-2 text-sm">${prBadge}<span class="min-w-0 flex-1 truncate font-semibold">${label}</span><span class="shrink-0 tabular-nums text-zinc-300">${val}</span><span class="shrink-0 text-xs text-zinc-500">${fmtDay(l.date)}</span></div>`;

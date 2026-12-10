@@ -40,3 +40,9 @@ export const PACKS = RAW.map(resolvePack);
 const BY_ID = Object.fromEntries(PACKS.map(p => [p.id, p]));
 export const getPack = id => BY_ID[id] || null;
 export const getPosition = (pack, id) => pack?.positions.find(p => p.id === id) || null;
+
+// A metric by id, preferring the given pack; falls back to any pack so history from a previous
+// sport still shows names and units after switching.
+export function findMetric(id, pack) {
+  return pack?.metrics.find(m => m.id === id) || PACKS.flatMap(p => p.metrics).find(m => m.id === id) || null;
+}
