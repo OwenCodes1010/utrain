@@ -3,8 +3,12 @@
 import { CORE_TYPES } from '../core/types.js';
 import { SHARED_SESSIONS } from './_shared.js';
 import baseball from './baseball/index.js';
+import softball from './softball/index.js';
+import basketball from './basketball/index.js';
+import soccer from './soccer/index.js';
+import football from './football/index.js';
 
-const RAW = [baseball];
+const RAW = [baseball, softball, basketball, soccer, football];
 const RAW_BY_ID = Object.fromEntries(RAW.map(p => [p.id, p]));
 
 const CORE_METRICS = [{ id: 'bodyweight', name: 'Bodyweight', unit: 'lbs', better: 'none', group: 'Body', decimals: 1 }];
