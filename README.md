@@ -14,6 +14,14 @@ npm run build      # production build in dist/
 npm run e2e        # browser run-through against the build (uses local Edge/Chrome)
 ```
 
+Live: https://owencodes1010.github.io/utrain/ (every push to `main` runs tests, builds and deploys via GitHub Actions).
+
+## Web view vs iOS view
+
+- **Auto:** wide screens (1024 px+) get the web layout (sidebar, two-column dashboards, modal sheets); phones and the iOS shell get the mobile layout.
+- **Dev switch:** in `npm run dev` (or any URL with `?dev`) a pill at the top switches Auto / iOS / Web. iOS on a desktop shows the app inside an iPhone-sized frame (same data).
+- Styling uses Tailwind variants `web:` and `ios:` (from `<html data-view>`), e.g. `web:columns-2`.
+
 ## How it's built
 
 - **Core knows no sport.** Plans, sessions, checklists, the lift engine, timer, guided mode, metrics/PRs, readiness and streaks are generic.

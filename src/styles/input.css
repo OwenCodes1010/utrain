@@ -18,3 +18,26 @@ details > summary { list-style: none; } details > summary::-webkit-details-marke
 details[open] .chev { transform: rotate(90deg); }
 .glow { background: radial-gradient(120% 120% at 0% 0%, rgb(var(--accent) / .22) 0%, transparent 55%), radial-gradient(120% 120% at 100% 100%, rgba(99,102,241,.14) 0%, transparent 55%); }
 @media (prefers-reduced-motion: reduce) { .enter > * { animation: none; } * { transition: none !important; } }
+
+/* ---- Web layout: sheets become centered modals ---- */
+html[data-view="web"] #sheet {
+  inset: auto; left: 50%; top: 50%; bottom: auto; width: min(32rem, calc(100vw - 2rem)); max-height: 85vh;
+  border-radius: 28px; transform: translate(-50%, -50%); transition: transform .2s ease, opacity .2s ease; padding-bottom: 1.5rem !important;
+}
+html[data-view="web"] #sheet.translate-y-full { transform: translate(-50%, -46%) scale(.97); opacity: 0; }
+html[data-view="web"].onboarding body { padding-left: 0; }
+html[data-view="web"].onboarding #view { max-width: 32rem; }
+/* Dashboard screens flow into two columns; each card stays whole. */
+html[data-view="web"] .web-cols { columns: 2; column-gap: 1.25rem; }
+html[data-view="web"] .web-cols > * { break-inside: avoid; margin: 0 0 1.25rem; }
+html[data-view="web"] .web-cols > .span-all { column-span: all; }
+html[data-view="web"] .web-narrow { max-width: 42rem; margin-inline: auto; }
+
+/* ---- Dev iOS preview: phone frame around an iframe of the app ---- */
+.device { width: 414px; padding: 12px; border-radius: 60px; background: #0b0b0d; box-shadow: 0 0 0 2px #3f3f46, 0 40px 80px -20px rgba(0,0,0,.7); }
+.device-status { height: 47px; display: flex; align-items: center; justify-content: space-between; padding: 0 30px 0 34px; border-radius: 48px 48px 0 0; background: #09090b; color: #fafafa; font: 600 15px -apple-system, system-ui, sans-serif; }
+.device-island { width: 120px; height: 34px; border-radius: 20px; background: #000; }
+.device-icons { font-size: 10px; letter-spacing: 1px; }
+.device-screen { display: block; width: 390px; height: 763px; border: 0; background: #09090b; }
+.device-home { height: 34px; display: grid; place-items: center; border-radius: 0 0 48px 48px; background: #09090b; }
+.device-home span { width: 134px; height: 5px; border-radius: 3px; background: #fafafa; }

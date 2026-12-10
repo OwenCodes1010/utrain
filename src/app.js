@@ -35,14 +35,18 @@ function render() {
   if (pk) applyAccent(pk.accent);
   document.getElementById('hdr').classList.toggle('hidden', ob);
   document.getElementById('navbar').classList.toggle('hidden', ob);
+  document.getElementById('sidebar').style.display = ob ? 'none' : '';
+  document.documentElement.classList.toggle('onboarding', ob);
 
   const a = !ob && activeWorkout();
-  const banner = a && !['workout', 'lift'].includes(ui.screen) ? `<button data-action="workout-open" class="flex w-full items-center gap-3 rounded-2xl bg-emerald-500/10 px-4 py-3 text-left ring-1 ring-emerald-500/25">
+  const banner = a && !['workout', 'lift'].includes(ui.screen) ? `<button data-action="workout-open" class="span-all flex w-full items-center gap-3 rounded-2xl bg-emerald-500/10 px-4 py-3 text-left ring-1 ring-emerald-500/25">
       <span class="relative flex h-2.5 w-2.5"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500"></span></span>
       <span class="min-w-0 flex-1 truncate text-sm font-semibold text-emerald-300">${esc(a.title)} · <span data-elapsed class="tabular-nums">${fmtDur(Date.now() - a.start)}</span></span>
       <span class="shrink-0 text-xs font-bold text-emerald-300">Resume →</span></button>` : '';
   const key = ui.screen + (ui.screen === 'session' ? ui.sid : '') + (ob ? ui.ob?.step : '');
-  $('#view').innerHTML = `<div class="space-y-4 ${key !== lastKey ? 'enter' : ''}" ${ob ? 'style="padding-top:env(safe-area-inset-top)"' : ''}>${banner}${SCREENS[ui.screen]()}</div>`;
+  // Web layout: dashboards flow into two columns, detail screens stay one readable column.
+  const webCls = ['today', 'plan', 'lift', 'metrics'].includes(ui.screen) ? 'web-cols web:space-y-0' : 'web-narrow';
+  $('#view').innerHTML = `<div class="space-y-4 ${webCls} ${key !== lastKey ? 'enter' : ''}" ${ob ? 'style="padding-top:env(safe-area-inset-top)"' : ''}>${banner}${SCREENS[ui.screen]()}</div>`;
   if (key !== lastKey) window.scrollTo({ top: 0 });
   lastKey = key;
   if (ob) { updateFab(); return; }
@@ -67,6 +71,10 @@ function render() {
     const on = s === activeTab;
     return `<button data-action="nav" data-v="${s}" class="flex flex-col items-center gap-1 py-2.5 text-[11px] font-semibold transition ${on ? 'text-white' : 'text-zinc-500 hover:text-zinc-300'}" ${on ? 'aria-current="page"' : ''}>
       <span class="grid h-8 w-14 place-items-center rounded-full transition ${on ? 'bg-accent/15 text-accent' : ''}">${icon(ic, 'h-[21px] w-[21px]')}</span>${l}</button>`;
+  }).join('');
+  $('#side-nav').innerHTML = NAV.map(([s, l, ic]) => {
+    const on = s === activeTab;
+    return `<button data-action="nav" data-v="${s}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition ${on ? 'bg-accent/15 text-accent' : 'text-zinc-400 hover:bg-white/5 hover:text-white'}" ${on ? 'aria-current="page"' : ''}>${icon(ic, 'h-5 w-5')}${l}</button>`;
   }).join('');
   updateFab();
 }
@@ -101,6 +109,7 @@ export function bindEvents() {
     if (e.target.matches('[data-set]')) onSetInput(e.target);
     else if (e.target.matches('[data-ex-search]')) onExSearch(e.target);
   });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && ui.sheet) closeSheet(); });
   document.addEventListener('change', e => {
     if (e.target.matches('[data-metric-select]')) onMetricSelect(e.target);
     else if (e.target.id === 'import-file' && e.target.files[0]) { importFile(e.target.files[0]); e.target.value = ''; }

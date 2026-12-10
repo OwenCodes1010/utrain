@@ -24,7 +24,7 @@ const assert = (cond, msg) => { if (!cond) throw new Error(msg); };
 const text = () => page.locator('#view').textContent();
 const sheetText = () => page.locator('#sheet-body').textContent();
 const click = async sel => { await page.locator(sel).first().click(); await page.waitForTimeout(120); };
-const nav = tab => click(`[data-action="nav"][data-v="${tab}"]`);
+const nav = tab => click(`#nav [data-action="nav"][data-v="${tab}"]`);
 const waitSheetClosed = () => page.waitForFunction(() => document.getElementById('sheet-root').classList.contains('hidden'), null, { timeout: 3000 });
 // Visually hidden radio/checkbox inputs: click them through the DOM.
 const tick = sel => page.locator(sel).first().evaluate(el => el.click());
@@ -207,7 +207,7 @@ await check('switch to in-season keeps custom session', async () => {
   assert(t.includes('Pool recovery'), 'custom session lost');
 });
 await check('settings: switch to kg', async () => {
-  await click('[data-action="settings"]');
+  await click('#hdr-settings');
   await tick('input[name="units"][value="kg"]');
   await click('form[data-form="settings"] button.inline-flex:has-text("Save")'); await waitSheetClosed();
   await nav('lift');
@@ -215,7 +215,7 @@ await check('settings: switch to kg', async () => {
 });
 let backupPath;
 await check('export a backup file', async () => {
-  await click('[data-action="settings"]');
+  await click('#hdr-settings');
   const [dl] = await Promise.all([page.waitForEvent('download'), click('[data-action="export"]')]);
   backupPath = 'test-results/backup.json';
   await dl.saveAs(backupPath);
@@ -224,7 +224,7 @@ await check('export a backup file', async () => {
   await click('#sheet [data-action="close-sheet"]'); await waitSheetClosed();
 });
 await check('erase all → onboarding; import backup restores data', async () => {
-  await click('[data-action="settings"]');
+  await click('#hdr-settings');
   await click('[data-action="reset-all"]');
   await click('[data-action="confirm-ok"]');
   await page.waitForTimeout(300);
@@ -239,7 +239,7 @@ await check('erase all → onboarding; import backup restores data', async () =>
   assert((await text()).includes('4.82'), 'metrics not restored');
 });
 await check('switch sport to soccer: new plan, history kept', async () => {
-  await click('[data-action="settings"]');
+  await click('#hdr-settings');
   await click('[data-action="ob-redo-settings"]');
   await click('[data-action="ob-sport"][data-v="soccer"]');
   await click('[data-action="ob-position"][data-v="midfielder"]');
@@ -259,6 +259,21 @@ await check('no horizontal scroll on any tab at 390px', async () => {
     const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     assert(over <= 0, `${tab} overflows by ${over}px`);
   }
+});
+await check('wide screen switches to the web layout (sidebar, modal sheets)', async () => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.waitForTimeout(200);
+  assert(await page.evaluate(() => document.documentElement.dataset.view) === 'web', 'not web layout');
+  assert(await page.locator('#sidebar').isVisible() && !(await page.locator('#navbar').isVisible()), 'sidebar/nav wrong');
+  await click('#side-nav [data-v="plan"]');
+  assert((await page.locator('#hdr-title').textContent()) === 'Plan', 'sidebar nav broken');
+  await click('#sidebar [data-action="settings"]');
+  const box = await page.locator('#sheet').boundingBox();
+  assert(box.y > 20 && box.x > 300, `sheet not centered: ${JSON.stringify(box)}`);
+  await page.keyboard.press('Escape'); await waitSheetClosed();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(200);
+  assert(await page.evaluate(() => document.documentElement.dataset.view) === 'ios', 'did not switch back');
 });
 await check('no console errors', async () => assert(!errors.length, errors.join(' | ')));
 
