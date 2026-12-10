@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-:root { --accent: 34 211 238; }
+:root { --accent: 34 211 238; --on-accent: 9 9 11; }
 html, body { background: #09090b; color: #fafafa; -webkit-tap-highlight-color: transparent; }
 body { overscroll-behavior-y: none; -webkit-font-smoothing: antialiased; }
 .no-scrollbar { scrollbar-width: none; } .no-scrollbar::-webkit-scrollbar { display: none; }
