@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.DS_Store
+Thumbs.db
+*.log
+# Capacitor native projects are generated later (npx cap add ios)
+ios/App/App/public/
+test-results/

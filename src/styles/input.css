@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --accent: 34 211 238; }
+html, body { background: #09090b; color: #fafafa; -webkit-tap-highlight-color: transparent; }
+body { overscroll-behavior-y: none; -webkit-font-smoothing: antialiased; }
+.no-scrollbar { scrollbar-width: none; } .no-scrollbar::-webkit-scrollbar { display: none; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.enter > * { animation: rise .35s cubic-bezier(.2,.8,.2,1) both; }
+.enter > *:nth-child(2) { animation-delay: .03s; } .enter > *:nth-child(3) { animation-delay: .06s; }
+.enter > *:nth-child(4) { animation-delay: .09s; } .enter > *:nth-child(n+5) { animation-delay: .12s; }
+input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1); opacity: .5; }
+input[data-set]::-webkit-inner-spin-button, input[data-set]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+input[data-set] { -moz-appearance: textfield; appearance: textfield; }
+select { -webkit-appearance: none; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a1a1aa' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right .75rem center; background-size: 1rem; padding-right: 2.25rem; }
+details > summary { list-style: none; } details > summary::-webkit-details-marker { display: none; }
+details[open] .chev { transform: rotate(90deg); }
+.glow { background: radial-gradient(120% 120% at 0% 0%, rgb(var(--accent) / .22) 0%, transparent 55%), radial-gradient(120% 120% at 100% 100%, rgba(99,102,241,.14) 0%, transparent 55%); }
+@media (prefers-reduced-motion: reduce) { .enter > * { animation: none; } * { transition: none !important; } }
